@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Beauty-Femma · Salon de beauté à Abidjan</title>
+<meta name="description" content="Beauty-Femma : Hydra-facial, maquillage, pose de perruque, blanchiment dentaire, Hydralips, produits cosmétiques et de pharmacie. Commandez en ligne et payez par Mobile Money.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="beauty-femma-logo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,500&family=DM+Sans:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="style.css">
+<style>
+  .wrap{max-width:1000px;margin:auto;padding:0 18px}
+  .btn{display:inline-block;text-decoration:none;border-radius:99px;padding:.8em 1.6em;font-weight:700;transition:transform .2s,box-shadow .2s}
+  .btn:hover{transform:translateY(-2px)}
+  .btn.gold{background:linear-gradient(110deg,var(--rose),var(--gold2),var(--rose));background-size:220% 100%;color:var(--on);transition:transform .2s,background-position .7s}
+  .btn.gold:hover{background-position:100% 0;box-shadow:0 8px 20px -10px var(--rose)}
+  .btn.line{border:1.5px solid var(--line);color:var(--ink)}
+  header .links{display:flex;gap:18px;align-items:center}
+  header .links a:not(.btn){color:var(--ink);text-decoration:none;font-weight:500;font-size:.95rem}
+  header .links a:not(.btn):hover{color:var(--gold)}
+  @media(max-width:640px){header .links a:not(.btn){display:none}}
+  .hero2{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center;padding:64px 0 50px}
+  @media(max-width:760px){.hero2{grid-template-columns:1fr;text-align:center;padding-top:36px}.hero2 .cta{justify-content:center}}
+  .hero2 h1{font-size:clamp(2.3rem,7vw,4.2rem);line-height:1.05;animation:rise .9s cubic-bezier(.2,.8,.2,1) both}
+  .hero2 h1 em{color:var(--gold)}
+  .hero2 p{color:var(--mute);margin:16px 0 26px;max-width:460px;animation:rise .9s .15s cubic-bezier(.2,.8,.2,1) both}
+  .cta{display:flex;gap:12px;flex-wrap:wrap;animation:rise .9s .3s cubic-bezier(.2,.8,.2,1) both}
+  .visual{display:grid;place-items:center;position:relative;min-height:300px}
+  .visual img{width:min(300px,70%);height:auto;position:relative;z-index:2;animation:logoin 1s cubic-bezier(.2,.8,.2,1) both,bob 5s ease-in-out 1s infinite}
+  .visual .ring{position:absolute;width:min(380px,92%);height:auto;aspect-ratio:1;margin:0;border-width:2px}
+  .visual .ring b{display:none}
+  section.block{padding:46px 0}
+  .block h2{font-size:clamp(1.7rem,4vw,2.4rem);text-align:center}
+  .block .sub{text-align:center;color:var(--mute);max-width:520px;margin:8px auto 28px}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px;transition:transform .3s,box-shadow .3s;animation:rise .8s both}
+  .card:nth-child(2){animation-delay:.1s}.card:nth-child(3){animation-delay:.2s}.card:nth-child(4){animation-delay:.3s}
+  .card:hover{transform:translateY(-6px);box-shadow:0 24px 40px -26px rgba(70,48,0,.4)}
+  .card .ico{width:46px;height:46px;border-radius:14px;background:var(--rose2);display:grid;place-items:center;font-size:1.4rem;margin-bottom:12px}
+  .card h3{font-size:1.15rem;margin-bottom:4px}.card p{color:var(--mute);font-size:.95rem}
+  .band{background:var(--ink);color:var(--bg);border-radius:28px;padding:36px 24px;text-align:center}
+  .band h2{color:var(--bg)}.band p{color:color-mix(in srgb,var(--bg) 70%,transparent);margin:10px auto 22px;max-width:480px}
+  .feats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;text-align:center}
+  .feats b{display:block;font-family:'Playfair Display',serif;font-size:1.15rem;margin:8px 0 4px}
+  .feats span.ico{font-size:1.8rem}.feats p{color:var(--mute);font-size:.92rem}
+  .contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+  .contact div{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px}
+  .contact h3{font-size:1rem;margin-bottom:6px;color:var(--gold)}
+  footer.foot{text-align:center;color:var(--mute);font-size:.85rem;padding:30px 18px calc(30px + env(safe-area-inset-bottom,0px))}
+  html{scroll-behavior:smooth}
+  .card .price{margin-top:10px}
+  /* aperçu des produits (lié au stock de la boutique) */
+  .pv{display:flex;flex-direction:column;gap:8px;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:14px;transition:transform .3s,box-shadow .3s;animation:rise .8s both}
+  .pv:hover{transform:translateY(-6px);box-shadow:0 24px 40px -26px rgba(70,48,0,.4)}
+  .pv .art{height:130px}.pv h3{font-size:1.05rem}
+  .pv .price{color:var(--gold);font-weight:700}
+  .tag{font-size:.8rem;font-weight:700;border-radius:99px;padding:2px 12px;align-self:flex-start;background:var(--rose2)}
+  .tag.low{background:color-mix(in srgb,var(--bad) 15%,var(--card));color:var(--bad)}
+  /* section connexion sur la page d'accueil */
+  section#login{min-height:0;padding:46px 0;scroll-margin-top:70px}
+  #welcome>*+*{margin-top:12px}#welcome .btn{display:block;text-align:center}
+</style>
+</head>
+<body>
+<div class="blobs"><i></i><i></i><i></i></div>
+
+<header>
+  <a href="index.html" aria-label="Accueil Beauty-Femma" style="display:flex"><img src="beauty-femma-logo.png" alt="Logo Beauty-Femma" style="height:42px;width:auto"></a>
+  <div class="links">
+    <a href="#services">Services</a>
+    <a href="#produits">Produits</a>
+    <a href="#pourquoi">Pourquoi nous</a>
+    <a href="#login" id="navLogin">Connexion</a>
+    <a href="#contact">Contact</a>
+    <a class="btn gold" id="navShop" href="client.html" style="padding:.55em 1.2em;font-size:.9rem">Boutique</a>
+  </div>
+</header>
+
+<main class="wrap" style="padding-bottom:0">
+
+  <!-- Accueil -->
+  <section class="hero2">
+    <div>
+      <h1>La beauté qui vous <em>ressemble</em></h1>
+      <p>Soin du visage (Hydra-facial), maquillage, pose de perruque, blanchiment dentaire, Hydralips, produits cosmétiques et de pharmacie : tout pour prendre soin de vous. Découvrez notre boutique en ligne et payez en toute simplicité par Mobile Money.</p>
+      <div class="cta">
+        <a class="btn gold" id="ctaShop" href="client.html">Découvrir la boutique</a>
+        <a class="btn line" href="#contact">Nous contacter</a>
+      </div>
+    </div>
+    <div class="visual">
+      <div class="ring"></div>
+      <img src="beauty-femma-logo.png" alt="Logo Beauty-Femma">
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section class="block" id="services">
+    <h2>Nos services</h2>
+    <p class="sub">Un salon pensé pour prendre soin de vous, du sourire à la peau.</p>
+    <div class="cards">
+      <article class="card"><div class="ico">✨</div><h3>Soin du visage (Hydra-facial)</h3><p>Nettoyage, hydratation et soins éclat adaptés à votre peau, avec l’Hydra-facial.</p><div class="price" data-svc="hydrafacial">Tarif sur demande</div></article>
+      <article class="card"><div class="ico">💄</div><h3>Maquillage</h3><p>Du maquillage de tous les jours à celui des grandes occasions.</p></article>
+      <article class="card"><div class="ico">🦷</div><h3>Blanchiment dentaire</h3><p>Retrouvez un sourire plus lumineux avec notre soin de blanchiment dentaire.</p><div class="price" data-svc="blanchiment">Tarif sur demande</div></article>
+      <article class="card"><div class="ico">💋</div><h3>Hydralips</h3><p>Un soin dédié à l’hydratation de vos lèvres.</p><div class="price" data-svc="hydralips">Tarif sur demande</div></article>
+      <article class="card"><div class="ico">👩🏾‍🦱</div><h3>Pose de perruque</h3><p>Pose et mise en forme de votre perruque.</p></article>
+      <article class="card"><div class="ico">🌸</div><h3>Traitement de Mamis</h3><p>Contactez-nous pour en savoir plus sur ce soin.</p></article>
+      <article class="card"><div class="ico">🧴</div><h3>Produits cosmétiques</h3><p>Baume de corps, gel douche, gel lavant visage, crèmes, crayons et rouges à lèvres.</p><a href="#produits" style="color:var(--gold);font-weight:700;font-size:.9rem;display:inline-block;margin-top:8px;text-decoration:none">Voir les produits →</a></article>
+      <article class="card"><div class="ico">💊</div><h3>Produits de pharmacie</h3><p>Vente de divers produits de pharmacie.</p></article>
+    </div>
+  </section>
+
+  <!-- Aperçu des produits de la boutique (stock en direct) -->
+  <section class="block" id="produits">
+    <h2>Nos produits du moment</h2>
+    <p class="sub">Une sélection de la boutique, avec le stock mis à jour en temps réel.</p>
+    <div class="cards" id="preview"></div>
+    <p style="text-align:center;margin-top:24px"><a class="btn gold" id="seeShop" href="client.html">Voir toute la boutique</a></p>
+  </section>
+
+  <!-- Pourquoi nous -->
+  <section class="block" id="pourquoi">
+    <h2>Pourquoi Beauty-Femma ?</h2>
+    <p class="sub">Une expérience simple, du salon à votre téléphone.</p>
+    <div class="feats">
+      <div><span class="ico">🌿</span><b>Produits sélectionnés</b><p>Des articles choisis pour leur qualité et leur efficacité.</p></div>
+      <div><span class="ico">📲</span><b>Paiement Mobile Money</b><p>Orange Money, MTN MoMo, Moov Money et Wave.</p></div>
+      <div><span class="ico">⏱️</span><b>Stock en direct</b><p>Vous voyez en temps réel ce qu’il reste de chaque produit.</p></div>
+    </div>
+  </section>
+
+  <!-- Appel à l'action -->
+  <section class="block">
+    <div class="band">
+      <h2>Prête à vous faire plaisir ?</h2>
+      <p>Connectez-vous avec votre Gmail et découvrez nos produits du moment.</p>
+      <a class="btn gold" id="bandBtn" href="#login">Me connecter</a>
+    </div>
+  </section>
+
+  <!-- Connexion : obligatoire pour accéder à la boutique -->
+  <section id="login">
+    <div class="lcard">
+      <div class="logo"><img class="logoimg" src="beauty-femma-logo.png" alt="Logo Beauty"></div>
+      <p>Renseignez vos informations : un code à 6 chiffres sera envoyé sur votre Gmail pour accéder au salon.</p>
+
+      <!-- Étape 1 : formulaire de connexion -->
+      <form id="f1">
+        <div class="two">
+          <input id="nom" placeholder="Nom" autocomplete="family-name" required>
+          <input id="prenom" placeholder="Prénom" autocomplete="given-name" required>
+        </div>
+        <input id="ltel" type="tel" inputmode="numeric" placeholder="N° de téléphone (ex. 07 00 00 00 00)" autocomplete="tel" required>
+        <input id="mail" type="email" placeholder="prenom@gmail.com" autocomplete="email" required>
+        <div class="err" id="e1"></div>
+        <button class="rose" style="width:100%">Recevoir mon code</button>
+      </form>
+
+      <!-- Étape 2 : code reçu par e-mail -->
+      <form id="f2" class="hidden">
+        <div class="codes" id="codes"></div>
+        <div class="err" id="e2"></div>
+        <button class="rose" style="width:100%">Entrer dans la boutique</button>
+        <button type="button" class="ghost" id="back" style="width:100%">Changer mes informations</button>
+      </form>
+
+      <!-- Déjà connecté(e) -->
+      <div id="welcome" class="hidden">
+        <p>Vous êtes connecté(e) en tant que <b id="wname"></b>.</p>
+        <a class="btn gold" href="client.html">Aller à la boutique</a>
+        <button type="button" class="ghost" id="logout" style="width:100%">Se déconnecter</button>
+      </div>
+
+      <div class="demo hidden" id="demo"></div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="block" id="contact">
+    <h2>Nous contacter</h2>
+    <p class="sub">Venez nous rendre visite ou écrivez-nous.</p>
+    <div class="contact">
+      <div><h3>📍 Adresse</h3><p>[Adresse du salon], Abidjan, Côte d’Ivoire</p></div>
+      <div><h3>📞 Téléphone</h3><p>[+225 07 07 24 79 28]</p>
+                                <p>[+33 7 58 91 07 35]</p></div>
+      <div><h3>🕘 Horaires</h3><p>[Lundi – Samedi · 9h – 19h]</p></div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">© 2026 Beauty-Femma · Tous droits réservés</footer>
+<div id="toast"></div>
+<script src="common.js"></script>
+<script src="apercu.js"></script>
+<script src="login.js"></script>
+</body>
+</html>
